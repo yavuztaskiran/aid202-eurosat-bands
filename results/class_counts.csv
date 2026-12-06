@@ -1,0 +1,14 @@
+,random,random,random,spatial,spatial,spatial
+,train,val,test,train,val,test
+class,,,,,,
+AnnualCrop,1791,613,596,1788,394,818
+Forest,1787,605,608,1309,614,1077
+HerbaceousVegetation,1799,628,573,1854,330,816
+Highway,1505,499,496,1698,462,340
+Industrial,1492,507,501,1659,488,353
+Pasture,1195,409,396,1767,118,115
+PermanentCrop,1481,481,538,1716,477,307
+Residential,1863,583,554,1927,566,507
+River,1460,511,529,1507,662,331
+SeaLake,1827,564,609,975,1289,736
+Total,16200,5400,5400,16200,5400,5400

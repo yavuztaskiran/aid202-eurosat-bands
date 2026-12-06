@@ -1,0 +1,28 @@
+# Python environment (recreate with requirements.txt)
+.venv/
+__pycache__/
+*.pyc
+
+# Data: EuroSAT is downloaded by notebooks/01_data.ipynb; the image cache and
+# model checkpoints are rebuilt by the code
+data/
+
+# Jupyter
+.ipynb_checkpoints/
+FinalProject.ipynb
+
+# LaTeX build files and the Overleaf upload archive
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+report/*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

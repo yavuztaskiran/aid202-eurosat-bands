@@ -1,0 +1,5 @@
+bands,RGB+NIR,RGB+NIR,RGB+NIR+SWIR,RGB+NIR+SWIR,All13,All13
+,mean,std,mean,std,mean,std
+scheme,,,,,,
+random,7.14,0.25,10.71,0.17,13.63,0.32
+spatial,9.53,0.3,12.83,0.35,15.33,0.19

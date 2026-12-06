@@ -1,0 +1,11 @@
+,,macro_f1,macro_f1,accuracy,accuracy,balanced_accuracy,balanced_accuracy
+,,mean,std,mean,std,mean,std
+scheme,bands,,,,,,
+random,RGB,75.34,0.2,76.43,0.19,75.88,0.19
+random,RGB+NIR,82.48,0.16,83.16,0.13,82.75,0.15
+random,RGB+NIR+SWIR,86.05,0.15,86.61,0.14,86.21,0.13
+random,All13,88.97,0.15,89.44,0.14,89.06,0.14
+spatial,RGB,55.32,0.19,61.14,0.13,58.37,0.23
+spatial,RGB+NIR,64.86,0.26,70.19,0.2,68.16,0.29
+spatial,RGB+NIR+SWIR,68.15,0.29,73.12,0.22,72.28,0.27
+spatial,All13,70.65,0.08,75.65,0.1,74.4,0.11

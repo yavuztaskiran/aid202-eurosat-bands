@@ -1,0 +1,5 @@
+scheme,split,<= 0.64 km (patch width),<= 1 km,<= 5 km,<= 10 km,<= 50 km,<= 100 km,exact duplicates (0 km)
+random,test,2.5,47.3,90.7,97.9,100.0,100.0,0
+random,val,2.1,47.9,91.4,98.5,100.0,100.0,0
+spatial,test,0.0,0.0,0.0,0.0,0.0,0.0,0
+spatial,val,0.0,0.1,0.1,0.5,6.0,21.3,0

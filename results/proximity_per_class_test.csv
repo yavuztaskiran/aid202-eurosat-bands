@@ -1,0 +1,11 @@
+class,random,spatial,median km (random),median km (spatial)
+AnnualCrop,58.4,0.0,0.92,761.9
+Forest,54.3,0.0,0.92,837.9
+HerbaceousVegetation,76.6,0.0,0.65,1547.3
+Highway,9.5,0.0,2.43,812.2
+Industrial,29.5,0.0,1.72,881.1
+Pasture,27.3,0.0,2.01,975.0
+PermanentCrop,59.9,0.0,0.92,1556.1
+Residential,28.3,0.0,1.87,1249.6
+River,33.1,0.0,1.45,820.3
+SeaLake,79.1,0.0,0.65,937.4

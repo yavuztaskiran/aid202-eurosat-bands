@@ -1,0 +1,7 @@
+,bands,AnnualCrop,Forest,HerbaceousVegetation,Highway,Industrial,Pasture,PermanentCrop,Residential,River,SeaLake
+random,RGB+NIR,3.6,2.2,6.1,16.0,2.3,4.5,11.2,0.4,19.4,5.5
+random,RGB+NIR+SWIR,7.2,2.4,9.1,23.7,3.2,6.6,15.3,8.6,25.0,5.8
+random,All13,8.1,3.0,17.6,27.6,5.1,8.8,20.2,13.8,26.0,5.9
+spatial,RGB+NIR,-0.6,4.9,14.0,12.3,5.4,-4.8,18.3,2.2,29.1,14.6
+spatial,RGB+NIR+SWIR,5.6,4.7,14.6,12.8,7.2,0.2,18.7,15.4,33.6,15.4
+spatial,All13,2.3,4.9,27.5,13.3,11.8,0.3,19.9,25.3,32.6,15.3

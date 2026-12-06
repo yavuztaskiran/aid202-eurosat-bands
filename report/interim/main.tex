@@ -1,0 +1,234 @@
+%%%%%%%% AID202 interim report (ICML 2023 style from the course template) %%%%%%%%
+\documentclass{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{booktabs}
+\usepackage{xspace}
+\usepackage{placeins}
+\usepackage{hyperref}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Author names are shown (course report, not a blind submission).
+\usepackage[accepted]{icml2023}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+% First-page footnote: affiliation and course name only (no ICML notice, no correspondence e-mail).
+\makeatletter
+\renewcommand{\printAffiliationsAndNotice}[1]{%
+  {\let\thefootnote\relax\footnotetext{\hspace*{-\footnotesep}%
+  \textsuperscript{1}Hacettepe University, Ankara, T{\"u}rkiye.\ \\
+  AID202 Foundations of Machine Learning, Fall 2026. Project progress report.}}}
+\makeatother
+
+\newcommand{\dr}{\Delta_{\text{random}}}
+\newcommand{\ds}{\Delta_{\text{spatial}}}
+\newcommand{\pp}{\,pp\xspace}
+
+\icmltitlerunning{Do Extra Sentinel-2 Bands Help in Unseen Regions?}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{Do Extra Sentinel-2 Bands Help in Unseen Regions?\\
+           Band Groups for EuroSAT Land-Cover Classification\\
+           under Random and Geographic Splits}
+
+\begin{icmlauthorlist}
+\icmlauthor{Semanur Teke}{hu}
+\icmlauthor{Yavuz Bahad{\i}r Ta{\c{s}}k{\i}ran}{hu}
+\icmlauthor{Tuana Ceren Soylu}{hu}
+\end{icmlauthorlist}
+
+\icmlaffiliation{hu}{Hacettepe University, Ankara, T{\"u}rkiye}
+
+\icmlkeywords{Earth observation, Sentinel-2, EuroSAT, spatial cross-validation, multispectral}
+
+\vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Sentinel-2 records 13 spectral bands, but land-cover classifiers are often trained on RGB only, and they are usually evaluated with random train/test splits in which test images lie next to training images. We ask how much the extra bands improve EuroSAT classification, which band groups drive the gain, and whether the gain is larger when the test region is geographically separate from the training region. We train a Random Forest on per-band statistics and a ResNet-18 from scratch on four nested band sets, under the standard random split and a longitude-based split, with five seeds and a paired geographic block bootstrap. Extra bands help both models on both splits; for the ResNet the gain is small on the random split (+1.9\pp Macro-F1) but significantly larger on the geographic split (+4.2\pp; difference +2.4\pp, 95\% CI [0.7, 3.9]), and near-infrared alone accounts for most of it. Correcting for the different class proportions of the two regions recovers only a small part of the geographic performance drop.
+\end{abstract}
+
+%=====================================================================
+\section{Problem Description}
+\label{sec:problem}
+
+Land-cover maps derived from satellite imagery are used for agriculture, urban planning and environmental monitoring. The Sentinel-2 satellites \citep{drusch2012sentinel2} measure 13 spectral bands, from the visible range (RGB) over the red edge and near-infrared (NIR) to the short-wave infrared (SWIR). Many deep-learning pipelines nevertheless use only the RGB bands, partly because ImageNet-pretrained networks expect three channels.
+
+Two questions arise when deciding whether the extra bands are worth using. First, \emph{how much} do they add, and \emph{which} band groups are responsible? Second, does the answer depend on how the model is evaluated? Benchmark results on EuroSAT \citep{helber2019eurosat} are reported on random splits, but a deployed model is typically applied to regions it has not seen. If the training and test images come from the same places, a model can score well by recognising local appearance (soil colour, field patterns, building style) rather than properties that transfer. Spectral information, in contrast, is physically tied to surface materials (e.g.\ chlorophyll reflects strongly in NIR), so one may expect it to transfer better to a new region.
+
+We therefore study, on EuroSAT:
+\begin{enumerate}
+\setlength\itemsep{0pt}
+\item the gain in Macro-F1 from using more bands than RGB, $\Delta = \text{MF1}(\text{bands}) - \text{MF1}(\text{RGB})$;
+\item which band group (NIR, SWIR, remaining bands) drives this gain, overall and per class;
+\item whether the gain is larger under a geographic split than under a random split, i.e.\ whether $\ds - \dr > 0$.
+\end{enumerate}
+Our hypothesis was that all 13 bands outperform RGB, that NIR mainly helps vegetation classes and SWIR helps water and built-up classes, and that the gain is larger under the geographic split.
+
+%=====================================================================
+\section{Related Work}
+\label{sec:related}
+
+\textbf{EuroSAT.} \citet{helber2019eurosat} introduced EuroSAT, 27{,}000 Sentinel-2 patches of 10 land-cover classes from 34 European countries, and benchmarked CNNs on single bands and band combinations. Their best result (98.57\% accuracy) was obtained with RGB input and an ImageNet-pretrained ResNet-50. All their experiments used random splits. Our project repeats the band comparison with models trained from scratch, so that RGB is not favoured by pretraining, and adds a geographic split. The fixed random split we use comes from \citet{neumann2019indomain}; the geographic split (\texttt{EuroSATSpatial}) and the data loaders come from TorchGeo \citep{stewart2022torchgeo}.
+
+\textbf{Spatial dependence and evaluation.} \citet{roberts2017cv} show that when observations are spatially autocorrelated, random cross-validation places near-duplicates of training points in the test set and overestimates performance; they recommend blocked (e.g.\ spatial) splits. \citet{ploton2020spatial} demonstrate the same effect for large-scale ecological maps, where spatial validation revealed much lower predictive skill than random validation. We measure how strong this dependence is in EuroSAT (\cref{sec:proximity}) and use a block bootstrap \citep{efron1993bootstrap} over geographic cells to obtain confidence intervals that respect it.
+
+\textbf{Label shift.} A geographic split also changes class proportions. \citet{saerens2002priors} show how to re-weight a classifier's posteriors to new class priors, either known or estimated by EM from unlabelled data. We use this as a diagnostic of how much of the geographic performance drop class-prior differences can account for.
+
+%=====================================================================
+\section{Methodology}
+\label{sec:method}
+
+We do not propose a new model. The project builds on two established classifiers, a Random Forest and a ResNet-18, and its contribution is the experimental design: a controlled band ablation crossed with a random and a geographic split, uncertainty estimates that respect spatial dependence, and diagnostics that probe the role of class-prior shift.
+
+\textbf{Data.} We use the multispectral EuroSAT release via TorchGeo: 27{,}000 patches of $64\times64$ pixels (all bands resampled to 10\,m, i.e.\ 0.64\,km per patch), each with one of 10 classes. We compare two fixed 60/20/20 splits (16{,}200/5{,}400/5{,}400 images): the standard \emph{random} split and the \emph{spatial} split, which sorts patches by longitude: training images lie west of $10.5^\circ$E, validation between $10.5^\circ$ and $17.4^\circ$E, and test east of $17.4^\circ$E. The spatial split also shifts class proportions (\cref{fig:classdist}): the total variation distance between training and test class distributions is 0.27 (random split: 0.02); for example Forest is 8.1\% of training but 19.9\% of test, and Pasture drops from 10.9\% to 2.1\% (115 test images).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/class_distribution_column.pdf}
+\vskip -0.1in
+\caption{Class shares per subset. The spatial split changes class proportions strongly between training (west), validation (centre) and test (east).}
+\label{fig:classdist}
+\vskip -0.1in
+\end{figure}
+
+\textbf{Band conditions.} We use four nested band sets, always selected by band name: RGB (B04, B03, B02); +NIR (adds B08); +NIR+SWIR (adds B11, B12); and All 13 (adds the coastal, red-edge, narrow-NIR, water-vapour and cirrus bands B01, B05--B07, B8A, B09, B10). Comparing consecutive sets measures the incremental contribution of each added band group, conditional on the bands already included (e.g.\ SWIR is added on top of RGB and NIR, not tested on its own).
+
+\textbf{Random Forest (RF) baseline.} Each patch is summarised by the mean and standard deviation of every band ($2C$ features for $C$ bands), which captures spectral information but not spatial structure. We use 500 trees \citep{breiman2001rf}; \texttt{max\_features} $\in\{\sqrt{\cdot}, 0.5\}$ and \texttt{min\_samples\_leaf} $\in\{1,5\}$ are chosen on the validation set separately for every split and band set (validation Macro-F1 varied by at most 2\pp between settings).
+
+\textbf{ResNet-18.} We train ResNet-18 \citep{he2016resnet} from random initialisation, with the first convolution taking $C$ input channels; each band is standardised with training-set statistics only. All band sets share one recipe: AdamW \citep{loshchilov2019adamw} with weight decay 0.05, batch size 256, 40 epochs (2 warm-up epochs, then cosine decay), mixed precision, and random flips and $90^\circ$ rotations. The checkpoint with the best validation Macro-F1 is evaluated. The learning rate is chosen from $\{3{\times}10^{-4}, 10^{-3}, 3{\times}10^{-3}\}$ on the validation set (seed 0), separately for every split and band set; $3{\times}10^{-3}$ was selected in all eight cases. One run takes 1--2 minutes on an RTX 4070.
+
+\textbf{Protocol and metrics.} Every condition is run with five seeds. The main metric is Macro-F1, which weights all classes equally; we also report accuracy, balanced accuracy, per-class F1 and confusion matrices. Test labels are never used for training or for model and hyperparameter selection. The oracle prior correction below uses test-label proportions only in a separate diagnostic analysis, and the training-length check in \cref{sec:robust} is an exploratory robustness check that did not change the main recipe.
+
+\textbf{Uncertainty.} Test images from neighbouring locations are not independent, so we use a geographic block bootstrap. Images are grouped into $0.1^\circ\times0.1^\circ$ cells (roughly $7\times11$\,km at EuroSAT latitudes). The cell size was set in the project plan before any CI was computed; we will test sensitivity to this choice in the final report. The two test sets cover 3{,}375 cells. In each of 2{,}000 replicates we resample cells with replacement, jointly for both splits. On the resampled images we compute the Macro-F1 of each of the five trained models (seeds) separately and average the five values, for every band set on the same images (paired). We report percentile 95\% confidence intervals (CIs) for each $\Delta$ and for $\ds-\dr$; an interval that excludes zero is read as evidence of a difference. These CIs are conditional on the trained models: they describe uncertainty from the sampling of test locations, not training variability across seeds, which the seed standard deviations in \cref{tab:main} describe.
+
+\textbf{Shift diagnostics.} To probe how much of the spatial-split drop class-prior shift can account for, we (i) re-weight test posteriors to the true test class prior \citep[``oracle'' correction;][]{saerens2002priors} and to an EM estimate of it, and (ii) re-evaluate all models on class-balanced test subsets (115 images per class, the size of the smallest class, 200 random subsets per split).
+
+%=====================================================================
+% Result floats are defined here so that LaTeX can place them before the references.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/proximity_cdf.pdf}
+\vskip -0.1in
+\caption{Distance from each test image to its nearest training image (cumulative, log scale). Dashed lines: patch width and 1\,km.}
+\label{fig:proximity}
+\vskip -0.15in
+\end{figure}
+
+\begin{table}[t]
+\caption{Test Macro-F1 (\%, mean\,$\pm$\,std over 5 seeds) for each band set; the last two rows give accuracy (\%).}
+\label{tab:main}
+\vskip 0.1in
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/main_results.tex}
+\vskip -0.1in
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/macro_f1_by_bands_rf_resnet.pdf}
+\vskip -0.1in
+\caption{Test Macro-F1 per band set (lines: mean over seeds; dots: individual seeds; labels: means).}
+\label{fig:bands}
+\vskip -0.1in
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Gain in test Macro-F1 over RGB (percentage points) with 95\% geographic block-bootstrap CIs. Last column: $\ds-\dr$ on class-balanced test subsets (mean and 2.5--97.5 percentile range over 200 subsets; not a CI). Differences are computed from unrounded scores, so they can differ by 0.1 from differences of the rounded values.}
+\label{tab:gains}
+\vskip 0.1in
+\centering
+\small
+\input{tables/gains.tex}
+\vskip -0.1in
+\end{table*}
+
+\begin{table*}[t]
+\caption{Per-class F1 gain (pp, mean over seeds) contributed by each band group: NIR = (+NIR) $-$ RGB, SWIR = (+NIR+SWIR) $-$ (+NIR), rest = All 13 $-$ (+NIR+SWIR). Each group is measured on top of the bands before it. Bold: $|\text{gain}|\geq5$\pp; computed from unrounded scores.}
+\label{tab:perclass}
+\vskip 0.1in
+\centering
+\small
+\setlength{\tabcolsep}{3.6pt}
+\input{tables/per_class_gain.tex}
+\vskip -0.1in
+\end{table*}
+
+\section{Experimental Evaluation}
+\label{sec:experiments}
+
+\subsection{How Close Are Test Images to Training Images?}
+\label{sec:proximity}
+
+For every test image we computed the distance to the nearest training image (\cref{fig:proximity}). Under the random split, 47.3\% of test images have a training image within 1\,km: 2.3\% overlap a training patch and 42.8\% are its direct edge or corner neighbour on the 0.64\,km tiling grid. Among these close pairs the neighbour has the same class in 96.6\% of cases (76.5\% over all test images). Under the spatial split, the nearest training image is at least 438\,km away. The random split therefore tests largely on immediate neighbours of training images.
+
+\subsection{Main Results}
+
+\Cref{tab:main} and \cref{fig:bands} summarise the results. The ResNet is far more accurate than the RF, and both lose a large part of their performance on the spatial split (RGB: $-20.0$\pp for RF, $-13.3$\pp for ResNet), consistent with the proximity analysis.
+
+\textbf{Gain from extra bands.} Extra bands improve both models on both splits, and every gain over RGB in \cref{tab:gains} has a CI above zero. The size of the gain depends strongly on the model. The RF, which only sees band statistics, gains 13.6\pp from all 13 bands on the random split. The ResNet, which can exploit texture and shape already present in RGB, gains only 1.9\pp.
+
+\textbf{Random versus spatial split.} For the ResNet, the gain is about twice as large under the spatial split ($\ds=4.2$\pp vs.\ $\dr=1.9$\pp), and the CI of the difference excludes zero for every band set (All 13: $+2.4$\pp, CI $[0.7, 3.9]$). For the RF the difference points in the same direction ($+1.7$ to $+2.4$\pp) but its CIs include zero. On class-balanced test subsets the estimated differences keep their positive sign for both models (last column of \cref{tab:gains}). These subset ranges describe sensitivity to class balancing and are not equivalent to the block-bootstrap CIs; for the RF they exclude zero for +NIR and +NIR+SWIR while the CIs do not, so we do not read them as stronger evidence.
+
+\textbf{Which bands matter.} For the ResNet, NIR alone gives most of the gain (random: 1.3 of 1.9\pp; spatial: 4.5\pp, more than with all bands); adding SWIR and the remaining bands adds at most 0.6\pp on the random split and nothing on the spatial split. For the RF, every band group contributes (random: NIR $+7.1$, SWIR $+3.6$, remaining bands $+2.9$\pp). \Cref{tab:perclass} breaks the gains down by class:
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item \emph{NIR} gives the largest gains for River, Sea/lake, Permanent crop, Herbaceous vegetation and, for the RF, Highway; on the spatial split River gains 29.1\pp (RF) and 14.2\pp (ResNet).
+\item \emph{SWIR} helps Residential for the RF ($+8.2$/$+13.2$\pp), but not for the ResNet.
+\item The \emph{remaining bands} add a further $+8.6$/$+12.9$\pp for Herbaceous vegetation with the RF.
+\item For the ResNet on the spatial split, SWIR and the remaining bands \emph{reduce} Pasture F1 ($-5.3$ and $-8.1$\pp); with all bands, 18\% of Pasture test images are predicted as Herbaceous vegetation. Pasture has only 115 test images, so this estimate is noisy.
+\end{itemize}
+Our hypothesis is therefore only partly supported: NIR does help vegetation classes, but the gain for water comes from NIR rather than SWIR, and SWIR helps built-up areas only for the RF.
+
+\subsection{Can Class-Prior Shift Explain the Spatial Drop?}
+
+\begin{table}[t]
+\caption{Random-to-spatial drop in Macro-F1 (pp) on the full and on class-balanced test sets, and the share of the accuracy drop removed by re-weighting to the true test prior (oracle).}
+\label{tab:shift}
+\vskip 0.1in
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/shift.tex}
+\vskip -0.1in
+\end{table}
+
+\Cref{tab:shift} compares the drop with two diagnostics. On class-balanced test subsets, which do not depend on how well the predicted probabilities are calibrated, the drop shrinks by only 1.6--3.5\pp and remains large (e.g.\ 16.9\pp for RF and 11.3\pp for ResNet with RGB). Re-weighting the posteriors to the true test prior removes 6--24\% of the accuracy drop in the settings of \cref{tab:shift} (at most 28\% over all band sets, for RF with +NIR+SWIR) and barely changes Macro-F1; applied to the band gain, it leaves the ResNet's $\ds$ at 4.1\pp. Re-weighting to the EM estimate of the test prior makes the RF worse (e.g.\ accuracy drop 13.8\pp $\to$ 22.4\pp for All 13); EM assumes that each class looks the same in both regions and relies on calibrated probabilities, and either assumption may fail here.
+
+The tested class-prior corrections therefore do not eliminate the observed gap. This suggests that other factors contribute, but it does not establish a causal decomposition of the drop. A change in how classes look in the eastern region is one plausible factor, consistent with the main confusions (Annual crop $\to$ Permanent crop, Pasture $\to$ Herbaceous vegetation), but these analyses do not quantify its contribution. Balancing the test set also does not undo the different class proportions seen during training.
+
+\subsection{Exploratory Robustness Check and Limitations}
+\label{sec:robust}
+
+\textbf{Training length.} The selected learning rate was the largest in the grid, and the RGB validation curve was still rising at epoch 40, so the ResNet's RGB baseline might be under-trained. After the main runs we therefore trained RGB and All 13 for 80 epochs with learning rates $3{\times}10^{-3}$ and $10^{-2}$ (seed 0 only; these runs did not change the main recipe). RGB Macro-F1 rose by 0.3--1.3\pp and All 13 improved as well. $\ds-\dr$ remained positive in all control runs (1.6--3.7\pp, compared with 1.6\pp for the 40-epoch seed-0 run), although its magnitude varied. Additional seeds are needed to assess robustness to training length and learning rate.
+
+\textbf{Limitations.} (i) The validation region (central longitudes) differs from the test region, so model selection on the spatial split optimises for a third region; for example, validation ranks +NIR+SWIR first, whereas on test +NIR is best. (ii) The spatial split confounds distance with climate, agricultural practice and possibly acquisition season, which EuroSAT does not record. (iii) Pasture is very rare in the spatial test set. (iv) Results are for models trained from scratch; ImageNet pretraining could favour RGB.
+
+%=====================================================================
+\section{Progress Summary and Next Steps}
+\label{sec:progress}
+
+\textbf{Completed.} Data pipeline with both splits; proximity analysis; RF and ResNet-18 for all four band sets on both splits with five seeds each; paired geographic block bootstrap; class-prior diagnostics (prior correction and class-balanced test subsets); an exploratory training-length check.
+
+\textbf{Next steps for the final report.} (1) Re-run the ResNet with a longer schedule and a wider learning-rate grid, chosen on validation and with all five seeds; (2) test how sensitive the CIs are to the bootstrap cell size; (3) optionally compare self-supervised Sentinel-2 weights for RGB and all bands \citep{wang2023ssl4eo}, to test whether pretraining changes the band gain; (4) construct a class-balanced geographic block split that removes the prior shift by design; (5) analyse the Pasture/Herbaceous vegetation and Annual/Permanent crop confusions in more detail.
+
+\FloatBarrier
+\clearpage
+\bibliography{references}
+\bibliographystyle{icml2023}
+
+\end{document}
