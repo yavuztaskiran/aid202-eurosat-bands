@@ -1,0 +1,11 @@
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{RGB} & \multicolumn{2}{c}{All 13} & & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & Random & Spatial & Random & Spatial & $\ds$ (All 13) & $\ds-\dr$ \\
+\midrule
+From scratch, 64\,px & 96.7 & 84.5 & 97.9 & 87.9 & +3.5 [1.9, 4.9] & +2.3 [0.7, 3.8] \\
+From scratch, 112\,px & 97.5 & 86.1 & 98.4 & 90.0 & +3.8 [2.8, 4.9] & +2.9 [1.9, 4.1] \\
+SSL4EO-S12, 112\,px & 98.7 & 93.3 & 99.1 & 94.0 & +0.7 [$-$0.6, 1.8] & +0.3 [$-$0.9, 1.4] \\
+\bottomrule
+\end{tabular}

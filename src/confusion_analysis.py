@@ -71,7 +71,7 @@ def main():
 
     plt.rcParams.update({'font.size': 6.5, 'pdf.fonttype': 42})
     labels = [SHORT[c] for c in ed.CLASSES]
-    fig, axes = plt.subplots(1, 3, figsize=(6.75, 2.55), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(5.5, 2.2), sharey=True)
     lim = max(np.abs(rates[(n, 'spatial', 'All13')] - rates[(n, 'spatial', 'RGB')])[~np.eye(K, dtype=bool)].max()
               for n in MODELS)
     for ax, name in zip(axes, MODELS):

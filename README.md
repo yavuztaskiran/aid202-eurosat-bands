@@ -59,6 +59,7 @@ Final-report experiments (run after the steps above):
 | `src/run_block_experiments.py` | RF, ResNet-18 (80 epochs, LR grid) and SSL4EO fine-tuning on the block split | `block_metrics.csv`, `predictions/*/block_*` |
 | `src/bootstrap_block.py` | Block bootstrap over all three splits jointly (gain on block split minus gain on random split) | `bootstrap_block_<model>.csv` |
 | `src/run_robustness_checks.py` | Robustness checks: SSL4EO RGB at LR 3e-5, ResNet-18 at LR 5e-2 (seed 0), RF and ResNet-18 on the repeat block splits | `robustness_*.csv`, `block_repeats_metrics.csv`, `bootstrap_block_repeats_<model>.csv` |
+| `src/make_final_report.py` | LaTeX tables and figures of the final report, generated from the CSVs | `report/final/tables/`, `report/final/figures/` |
 
 `eurosat_data.load_metadata()` adds a `split_<name>` column for every `results/split_block*.csv`,
 so every script can use `scheme='block'` (or `'block_s1'`, `'block_s2'`). The SSL4EO weights are downloaded by TorchGeo on first use.

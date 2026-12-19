@@ -1,0 +1,18 @@
+\begin{tabular}{lllcccccc}
+\toprule
+ & & & \multicolumn{3}{c}{64\,px} & \multicolumn{3}{c}{112\,px} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+Weights & Split & Bands & 0.0001 & 0.0003 & 0.001 & 0.0001 & 0.0003 & 0.001 \\
+\midrule
+All-band & Random & RGB & 96.6 & 96.9 & 97.1 & 98.0 & \textbf{98.0} & 98.0 \\
+All-band & Spatial & RGB & 88.5 & 89.3 & 88.8 & 91.5 & \textbf{92.0} & 91.9 \\
+All-band & Random & +NIR & 98.1 & 98.3 & 98.5 & 98.7 & 98.7 & \textbf{98.7} \\
+All-band & Spatial & +NIR & 92.4 & 91.3 & 92.3 & 94.3 & 94.6 & \textbf{94.9} \\
+All-band & Random & +NIR+SWIR & 98.6 & 98.5 & 98.5 & 98.8 & \textbf{98.9} & 98.8 \\
+All-band & Spatial & +NIR+SWIR & 94.2 & 93.7 & 93.8 & 94.9 & 95.7 & \textbf{95.7} \\
+All-band & Random & All 13 & 98.8 & 98.8 & 98.7 & 99.0 & \textbf{99.1} & 99.0 \\
+All-band & Spatial & All 13 & 96.1 & 96.4 & 95.4 & 96.9 & \textbf{97.3} & 96.7 \\
+RGB & Random & RGB & 97.9 & 97.8 & 97.7 & \textbf{98.6} & 98.6 & 98.4 \\
+RGB & Spatial & RGB & 92.3 & 92.0 & 91.7 & \textbf{94.9} & 94.7 & 94.5 \\
+\bottomrule
+\end{tabular}
