@@ -2,7 +2,7 @@
 
 Addresses the two caveats of the 40-epoch design (selected LR at the edge of the grid; RGB validation
 curve still rising at epoch 40):
-1. LR grid {1e-3, 3e-3, 1e-2, 2e-2} x 4 band conditions x 2 splits, seed 0, 80 epochs.
+1. LR grid {1e-3, 3e-3, 1e-2, 2e-2, 5e-2} x 4 band conditions x 2 splits, seed 0, 80 epochs.
 2. Pick the LR with the best validation Macro-F1 separately for every split x band condition.
 3. Final runs: 5 seeds per split x band condition with the selected LR (model name 'resnet18_ep80').
    Seed 0 is the grid run with the selected LR (same recipe and seed), copied rather than re-trained.
@@ -23,7 +23,7 @@ import train_resnet as tr
 from run_resnet_experiments import make_args
 
 EPOCHS = 80
-LRS = [1e-3, 3e-3, 1e-2, 2e-2]
+LRS = [1e-3, 3e-3, 1e-2, 2e-2, 5e-2]
 SCHEMES = ['random', 'spatial']
 BANDS = list(ed.BAND_SETS)
 SEEDS = range(5)

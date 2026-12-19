@@ -1,0 +1,16 @@
+model,quantity,scheme,bands,estimate,ci_low,ci_high,p_le_0
+resnet18_ep80,macro_f1,random,RGB,96.71,96.25,97.1,0.0
+resnet18_ep80,macro_f1,random,All13,97.89,97.51,98.23,0.0
+resnet18_ep80,macro_f1,block,RGB,91.52,89.83,92.61,0.0
+resnet18_ep80,macro_f1,block,All13,94.49,93.1,95.48,0.0
+resnet18_ep80,macro_f1,block_s1,RGB,90.88,89.54,92.02,0.0
+resnet18_ep80,macro_f1,block_s1,All13,94.34,93.04,95.43,0.0
+resnet18_ep80,macro_f1,block_s2,RGB,91.12,89.87,92.04,0.0
+resnet18_ep80,macro_f1,block_s2,All13,94.56,93.44,95.35,0.0
+resnet18_ep80,gain_vs_RGB,random,All13,1.18,0.74,1.6,0.0
+resnet18_ep80,gain_vs_RGB,block,All13,2.97,1.84,4.14,0.0
+resnet18_ep80,gain_vs_RGB,block_s1,All13,3.45,2.1,5.01,0.0
+resnet18_ep80,gain_vs_RGB,block_s2,All13,3.44,2.45,4.47,0.0
+resnet18_ep80,gain_block_minus_random,block-random,All13,1.79,0.65,2.94,0.0015
+resnet18_ep80,gain_block_s1_minus_random,block_s1-random,All13,2.27,0.89,3.85,0.0
+resnet18_ep80,gain_block_s2_minus_random,block_s2-random,All13,2.27,1.2,3.33,0.0

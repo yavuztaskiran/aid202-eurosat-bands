@@ -49,20 +49,23 @@ Final-report experiments (run after the steps above):
 
 | Step | What it does | Outputs |
 |---|---|---|
-| `src/run_resnet_long.py` | ResNet-18, 80 epochs, LR grid {1e-3, 3e-3, 1e-2, 2e-2} on validation, then 5 seeds | `resnet/*ep80*`, `resnet18_ep80_metrics.csv`, `predictions/resnet18_ep80*/` |
+| `src/run_resnet_long.py` | ResNet-18, 80 epochs, LR grid {1e-3, 3e-3, 1e-2, 2e-2, 5e-2} on validation, then 5 seeds | `resnet/*ep80*`, `resnet18_ep80_metrics.csv`, `predictions/resnet18_ep80*/` |
 | `src/bootstrap_cell_sensitivity.py` | Block bootstrap with 0.05°, 0.1°, 0.2° and 0.5° cells | `bootstrap_cell_sensitivity_<model>.csv` |
 | `src/finetune_ssl4eo.py` | Fine-tunes SSL4EO-S12 MoCo ResNet-18 weights (all-band weights for every band set via a channel subset of the first convolution; RGB weights for RGB); grid over input size {64, 112} and LR, then 5 seeds | `resnet/*ssl4eo*`, `ssl4eo_metrics.csv`, `predictions/ssl4eo_*/` |
 | `src/run_resnet_size112.py` | Resolution control: ResNet-18 from scratch at 112 px (RGB, All 13) | `resnet18_ep80_s112_metrics.csv`, `predictions/resnet18_ep80_s112/` |
 | `src/bootstrap_pretrained.py` | Paired block bootstrap across models (pretrained vs scratch, 64 vs 112 px) | `bootstrap_pretrained.csv` |
 | `src/confusion_analysis.py` | Confusion matrices and class-pair errors, RGB vs All 13, for all three model types | `confusion_*.csv`, `report/final/figures/confusion_change_spatial.*` |
-| `src/make_block_split.py` | Builds the class-balanced geographic block split (fixed seed) | `split_block.csv`, `split_block_balance.csv` |
+| `src/make_block_split.py` | Builds the class-balanced geographic block split (`--seed 0` default; seeds 1 and 2 give the repeat splits `block_s1`, `block_s2`) | `split_block*.csv`, `split_block*_balance.csv` |
 | `src/run_block_experiments.py` | RF, ResNet-18 (80 epochs, LR grid) and SSL4EO fine-tuning on the block split | `block_metrics.csv`, `predictions/*/block_*` |
 | `src/bootstrap_block.py` | Block bootstrap over all three splits jointly (gain on block split minus gain on random split) | `bootstrap_block_<model>.csv` |
+| `src/run_robustness_checks.py` | Robustness checks: SSL4EO RGB at LR 3e-5, ResNet-18 at LR 5e-2 (seed 0), RF and ResNet-18 on the repeat block splits | `robustness_*.csv`, `block_repeats_metrics.csv`, `bootstrap_block_repeats_<model>.csv` |
 
-`eurosat_data.load_metadata()` adds the `split_block` column from `results/split_block.csv` when that file exists,
-so every script can use `scheme='block'`. The SSL4EO weights are downloaded by TorchGeo on first use.
+`eurosat_data.load_metadata()` adds a `split_<name>` column for every `results/split_block*.csv`,
+so every script can use `scheme='block'` (or `'block_s1'`, `'block_s2'`). The SSL4EO weights are downloaded by TorchGeo on first use.
 
 ResNet runs that already have a result file are skipped, so an interrupted run can simply be restarted.
+LR 5e-2 was added to the grid after the robustness check; the runs it replaced are kept as
+`resnet18_ep80_prevlr` and `resnet18_ep80_s112_prevlr`.
 Per-image test predictions of every run are kept in `results/predictions/`, so steps 05 and 06 can be re-run
 without retraining.
 

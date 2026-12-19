@@ -33,8 +33,8 @@ SSL = [('rgb_moco', 'RGB'), ('all_moco', 'All13')]
 MODELS = [('rf', b) for b in BANDS] + [('resnet18_ep80', b) for b in BANDS] + [(f'ssl4eo_{i}', b) for i, b in SSL]
 
 
-def split_idx(meta, split):
-    return np.flatnonzero(meta[f'split_{SCHEME}'].to_numpy() == split)
+def split_idx(meta, split, scheme=SCHEME):
+    return np.flatnonzero(meta[f'split_{scheme}'].to_numpy() == split)
 
 
 def rf_features(n_chunk=2000):
@@ -47,9 +47,9 @@ def rf_features(n_chunk=2000):
                         [f'{b}_std' for b in ed.ALL_BANDS])
 
 
-def run_rf(meta):
+def run_rf(meta, scheme=SCHEME):
     feat, y = rf_features(), meta['label'].to_numpy()
-    trn, val, tst = (split_idx(meta, s) for s in ('train', 'val', 'test'))
+    trn, val, tst = (split_idx(meta, s, scheme) for s in ('train', 'val', 'test'))
     rows = []
     for bands in BANDS:
         X = feat[[f'{b}_{s}' for s in ('mean', 'std') for b in ed.BAND_SETS[bands]]].to_numpy()
@@ -62,10 +62,10 @@ def run_rf(meta):
         for seed in SEEDS:
             rf = RandomForestClassifier(n_estimators=500, random_state=seed, n_jobs=-1, **cfg).fit(X[trn], y[trn])
             for split, idx in (('val', val), ('test', tst)):
-                ev.save_predictions(ev.prediction_path('rf', SCHEME, bands, seed, split),
+                ev.save_predictions(ev.prediction_path('rf', scheme, bands, seed, split),
                                     meta['filename'].to_numpy()[idx], y[idx], rf.predict_proba(X[idx]))
         print(f'rf {bands}: {cfg}', flush=True)
-    pd.DataFrame(rows).to_csv(ed.RESULTS / 'rf_grid_val_block.csv', index=False)
+    pd.DataFrame(rows).to_csv(ed.RESULTS / f'rf_grid_val_{scheme}.csv', index=False)
 
 
 def run_resnet(meta):

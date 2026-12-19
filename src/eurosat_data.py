@@ -19,7 +19,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_ROOT = PROJECT_ROOT / 'data' / 'eurosat'
 RESULTS = PROJECT_ROOT / 'results'
 METADATA_CSV = RESULTS / 'eurosat_metadata.csv'
-BLOCK_SPLIT_CSV = RESULTS / 'split_block.csv'
 
 # Same nesting TorchGeo uses inside EuroSATallBands.zip
 IMAGE_DIR = DATA_ROOT / 'ds' / 'images' / 'remote_sensing' / 'otherDatasets' / 'sentinel_2' / 'tif'
@@ -145,6 +144,7 @@ def load_metadata(rebuild: bool = False) -> pd.DataFrame:
         df = build_metadata()
         METADATA_CSV.parent.mkdir(parents=True, exist_ok=True)
         df.to_csv(METADATA_CSV, index=False)
-    if BLOCK_SPLIT_CSV.exists():
-        df = df.merge(pd.read_csv(BLOCK_SPLIT_CSV), on='filename', how='left', validate='one_to_one')
+    for path in sorted(RESULTS.glob('split_block*.csv')):
+        if not path.stem.endswith('_balance'):
+            df = df.merge(pd.read_csv(path), on='filename', how='left', validate='one_to_one')
     return df
