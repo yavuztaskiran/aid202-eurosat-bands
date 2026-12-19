@@ -1,0 +1,271 @@
+model,scheme,class_a,class_b,err_RGB,err_All13,change
+RF,random,AnnualCrop,Forest,0.415,0.482,0.066
+RF,random,AnnualCrop,HerbaceousVegetation,2.258,1.796,-0.462
+RF,random,AnnualCrop,Highway,5.44,5.0,-0.44
+RF,random,AnnualCrop,Industrial,0.401,0.0,-0.401
+RF,random,AnnualCrop,Pasture,1.31,2.137,0.827
+RF,random,AnnualCrop,PermanentCrop,7.813,3.951,-3.862
+RF,random,AnnualCrop,Residential,0.696,0.226,-0.47
+RF,random,AnnualCrop,River,4.373,0.533,-3.84
+RF,random,AnnualCrop,SeaLake,0.548,0.0,-0.548
+RF,random,Forest,HerbaceousVegetation,0.474,0.542,0.068
+RF,random,Forest,Highway,0.036,0.091,0.054
+RF,random,Forest,Industrial,0.0,0.0,0.0
+RF,random,Forest,Pasture,2.131,0.697,-1.434
+RF,random,Forest,PermanentCrop,0.035,0.087,0.052
+RF,random,Forest,Residential,0.0,0.0,0.0
+RF,random,Forest,River,0.352,0.088,-0.264
+RF,random,Forest,SeaLake,1.906,0.0,-1.906
+RF,random,HerbaceousVegetation,Highway,4.079,3.667,-0.412
+RF,random,HerbaceousVegetation,Industrial,1.043,0.354,-0.689
+RF,random,HerbaceousVegetation,Pasture,3.467,1.486,-1.981
+RF,random,HerbaceousVegetation,PermanentCrop,9.163,2.484,-6.679
+RF,random,HerbaceousVegetation,Residential,5.43,0.887,-4.543
+RF,random,HerbaceousVegetation,River,3.14,1.289,-1.851
+RF,random,HerbaceousVegetation,SeaLake,1.168,0.254,-0.914
+RF,random,Highway,Industrial,3.27,3.21,-0.06
+RF,random,Highway,Pasture,2.399,2.511,0.112
+RF,random,Highway,PermanentCrop,6.48,3.733,-2.747
+RF,random,Highway,Residential,11.181,5.771,-5.41
+RF,random,Highway,River,14.576,4.39,-10.185
+RF,random,Highway,SeaLake,0.561,0.0,-0.561
+RF,random,Industrial,Pasture,0.0,0.111,0.111
+RF,random,Industrial,PermanentCrop,0.577,0.192,-0.385
+RF,random,Industrial,Residential,5.725,3.355,-2.37
+RF,random,Industrial,River,1.612,0.194,-1.417
+RF,random,Industrial,SeaLake,0.0,0.0,0.0
+RF,random,Pasture,PermanentCrop,2.955,1.349,-1.606
+RF,random,Pasture,Residential,0.211,0.0,-0.211
+RF,random,Pasture,River,3.114,0.757,-2.357
+RF,random,Pasture,SeaLake,0.995,0.0,-0.995
+RF,random,PermanentCrop,Residential,2.07,1.19,-0.879
+RF,random,PermanentCrop,River,3.224,0.0,-3.224
+RF,random,PermanentCrop,SeaLake,0.035,0.0,-0.035
+RF,random,Residential,River,2.807,0.203,-2.604
+RF,random,Residential,SeaLake,0.086,0.0,-0.086
+RF,random,River,SeaLake,2.021,1.037,-0.984
+RF,spatial,AnnualCrop,Forest,0.0,0.106,0.106
+RF,spatial,AnnualCrop,HerbaceousVegetation,7.613,3.819,-3.794
+RF,spatial,AnnualCrop,Highway,8.187,11.831,3.644
+RF,spatial,AnnualCrop,Industrial,0.085,0.085,0.0
+RF,spatial,AnnualCrop,Pasture,4.073,7.438,3.365
+RF,spatial,AnnualCrop,PermanentCrop,17.831,20.711,2.88
+RF,spatial,AnnualCrop,Residential,4.74,1.6,-3.14
+RF,spatial,AnnualCrop,River,6.44,1.097,-5.344
+RF,spatial,AnnualCrop,SeaLake,1.995,0.0,-1.995
+RF,spatial,Forest,HerbaceousVegetation,0.18,0.486,0.306
+RF,spatial,Forest,Highway,0.0,0.169,0.169
+RF,spatial,Forest,Industrial,0.0,0.0,0.0
+RF,spatial,Forest,Pasture,1.745,1.51,-0.235
+RF,spatial,Forest,PermanentCrop,0.0,0.202,0.202
+RF,spatial,Forest,Residential,0.0,0.0,0.0
+RF,spatial,Forest,River,0.455,0.142,-0.312
+RF,spatial,Forest,SeaLake,6.078,0.011,-6.067
+RF,spatial,HerbaceousVegetation,Highway,9.17,15.571,6.401
+RF,spatial,HerbaceousVegetation,Industrial,2.327,1.009,-1.317
+RF,spatial,HerbaceousVegetation,Pasture,3.115,3.394,0.279
+RF,spatial,HerbaceousVegetation,PermanentCrop,16.402,8.353,-8.05
+RF,spatial,HerbaceousVegetation,Residential,12.305,2.797,-9.509
+RF,spatial,HerbaceousVegetation,River,11.718,5.022,-6.696
+RF,spatial,HerbaceousVegetation,SeaLake,3.312,0.0,-3.312
+RF,spatial,Highway,Industrial,5.166,5.57,0.404
+RF,spatial,Highway,Pasture,1.451,1.319,-0.132
+RF,spatial,Highway,PermanentCrop,6.553,3.926,-2.628
+RF,spatial,Highway,Residential,9.516,7.155,-2.361
+RF,spatial,Highway,River,19.314,6.408,-12.906
+RF,spatial,Highway,SeaLake,0.465,0.056,-0.409
+RF,spatial,Industrial,Pasture,0.0,0.0,0.0
+RF,spatial,Industrial,PermanentCrop,0.909,0.121,-0.788
+RF,spatial,Industrial,Residential,16.093,7.023,-9.07
+RF,spatial,Industrial,River,0.877,0.205,-0.673
+RF,spatial,Industrial,SeaLake,0.0,0.037,0.037
+RF,spatial,Pasture,PermanentCrop,3.649,2.938,-0.711
+RF,spatial,Pasture,Residential,0.161,0.096,-0.064
+RF,spatial,Pasture,River,2.825,0.942,-1.883
+RF,spatial,Pasture,SeaLake,2.679,0.0,-2.679
+RF,spatial,PermanentCrop,Residential,6.585,6.413,-0.172
+RF,spatial,PermanentCrop,River,4.044,0.188,-3.856
+RF,spatial,PermanentCrop,SeaLake,0.23,0.0,-0.23
+RF,spatial,Residential,River,2.673,0.167,-2.506
+RF,spatial,Residential,SeaLake,0.0,0.0,0.0
+RF,spatial,River,SeaLake,2.755,1.931,-0.825
+ResNet scratch,random,AnnualCrop,Forest,0.399,0.0,-0.399
+ResNet scratch,random,AnnualCrop,HerbaceousVegetation,0.154,0.222,0.068
+ResNet scratch,random,AnnualCrop,Highway,0.238,0.22,-0.018
+ResNet scratch,random,AnnualCrop,Industrial,0.0,0.0,0.0
+ResNet scratch,random,AnnualCrop,Pasture,0.625,0.746,0.121
+ResNet scratch,random,AnnualCrop,PermanentCrop,1.393,1.129,-0.265
+ResNet scratch,random,AnnualCrop,Residential,0.0,0.0,0.0
+ResNet scratch,random,AnnualCrop,River,0.942,0.071,-0.871
+ResNet scratch,random,AnnualCrop,SeaLake,0.166,0.0,-0.166
+ResNet scratch,random,Forest,HerbaceousVegetation,0.102,0.119,0.017
+ResNet scratch,random,Forest,Highway,0.0,0.091,0.091
+ResNet scratch,random,Forest,Industrial,0.0,0.0,0.0
+ResNet scratch,random,Forest,Pasture,0.618,0.458,-0.159
+ResNet scratch,random,Forest,PermanentCrop,0.017,0.052,0.035
+ResNet scratch,random,Forest,Residential,0.0,0.0,0.0
+ResNet scratch,random,Forest,River,0.246,0.0,-0.246
+ResNet scratch,random,Forest,SeaLake,0.214,0.0,-0.214
+ResNet scratch,random,HerbaceousVegetation,Highway,0.056,0.262,0.206
+ResNet scratch,random,HerbaceousVegetation,Industrial,0.074,0.019,-0.056
+ResNet scratch,random,HerbaceousVegetation,Pasture,1.156,0.846,-0.31
+ResNet scratch,random,HerbaceousVegetation,PermanentCrop,3.186,1.278,-1.908
+ResNet scratch,random,HerbaceousVegetation,Residential,0.035,0.018,-0.018
+ResNet scratch,random,HerbaceousVegetation,River,0.272,0.036,-0.236
+ResNet scratch,random,HerbaceousVegetation,SeaLake,0.017,0.051,0.034
+ResNet scratch,random,Highway,Industrial,0.883,0.963,0.08
+ResNet scratch,random,Highway,Pasture,0.157,0.381,0.224
+ResNet scratch,random,Highway,PermanentCrop,0.232,0.097,-0.135
+ResNet scratch,random,Highway,Residential,0.305,0.819,0.514
+ResNet scratch,random,Highway,River,1.132,0.644,-0.488
+ResNet scratch,random,Highway,SeaLake,0.0,0.0,0.0
+ResNet scratch,random,Industrial,Pasture,0.0,0.0,0.0
+ResNet scratch,random,Industrial,PermanentCrop,0.327,0.077,-0.25
+ResNet scratch,random,Industrial,Residential,1.118,0.834,-0.284
+ResNet scratch,random,Industrial,River,0.175,0.175,0.0
+ResNet scratch,random,Industrial,SeaLake,0.0,0.0,0.0
+ResNet scratch,random,Pasture,PermanentCrop,0.557,0.364,-0.193
+ResNet scratch,random,Pasture,Residential,0.0,0.0,0.0
+ResNet scratch,random,Pasture,River,0.584,0.151,-0.432
+ResNet scratch,random,Pasture,SeaLake,0.119,0.0,-0.119
+ResNet scratch,random,PermanentCrop,Residential,0.0,0.092,0.092
+ResNet scratch,random,PermanentCrop,River,0.469,0.056,-0.412
+ResNet scratch,random,PermanentCrop,SeaLake,0.0,0.0,0.0
+ResNet scratch,random,Residential,River,0.0,0.0,0.0
+ResNet scratch,random,Residential,SeaLake,0.0,0.0,0.0
+ResNet scratch,random,River,SeaLake,0.316,0.158,-0.158
+ResNet scratch,spatial,AnnualCrop,Forest,0.053,0.296,0.243
+ResNet scratch,spatial,AnnualCrop,HerbaceousVegetation,2.791,1.506,-1.285
+ResNet scratch,spatial,AnnualCrop,Highway,0.708,0.432,-0.276
+ResNet scratch,spatial,AnnualCrop,Industrial,0.0,0.051,0.051
+ResNet scratch,spatial,AnnualCrop,Pasture,1.393,2.165,0.772
+ResNet scratch,spatial,AnnualCrop,PermanentCrop,9.636,8.889,-0.747
+ResNet scratch,spatial,AnnualCrop,Residential,0.015,0.121,0.106
+ResNet scratch,spatial,AnnualCrop,River,2.768,0.244,-2.524
+ResNet scratch,spatial,AnnualCrop,SeaLake,2.664,0.0,-2.664
+ResNet scratch,spatial,Forest,HerbaceousVegetation,1.627,1.955,0.328
+ResNet scratch,spatial,Forest,Highway,0.028,0.071,0.042
+ResNet scratch,spatial,Forest,Industrial,0.0,0.0,0.0
+ResNet scratch,spatial,Forest,Pasture,0.604,0.99,0.386
+ResNet scratch,spatial,Forest,PermanentCrop,0.101,0.824,0.723
+ResNet scratch,spatial,Forest,Residential,0.0,0.0,0.0
+ResNet scratch,spatial,Forest,River,0.241,0.099,-0.142
+ResNet scratch,spatial,Forest,SeaLake,0.21,0.0,-0.21
+ResNet scratch,spatial,HerbaceousVegetation,Highway,0.415,0.623,0.208
+ResNet scratch,spatial,HerbaceousVegetation,Industrial,1.044,0.103,-0.941
+ResNet scratch,spatial,HerbaceousVegetation,Pasture,2.127,5.048,2.922
+ResNet scratch,spatial,HerbaceousVegetation,PermanentCrop,19.359,5.931,-13.428
+ResNet scratch,spatial,HerbaceousVegetation,Residential,1.391,0.877,-0.514
+ResNet scratch,spatial,HerbaceousVegetation,River,5.58,1.081,-4.499
+ResNet scratch,spatial,HerbaceousVegetation,SeaLake,0.619,0.0,-0.619
+ResNet scratch,spatial,Highway,Industrial,1.703,1.385,-0.317
+ResNet scratch,spatial,Highway,Pasture,0.0,0.044,0.044
+ResNet scratch,spatial,Highway,PermanentCrop,0.402,0.124,-0.278
+ResNet scratch,spatial,Highway,Residential,0.354,0.519,0.165
+ResNet scratch,spatial,Highway,River,1.222,0.864,-0.358
+ResNet scratch,spatial,Highway,SeaLake,0.0,0.0,0.0
+ResNet scratch,spatial,Industrial,Pasture,0.0,0.0,0.0
+ResNet scratch,spatial,Industrial,PermanentCrop,0.939,0.182,-0.758
+ResNet scratch,spatial,Industrial,Residential,3.628,6.442,2.814
+ResNet scratch,spatial,Industrial,River,0.146,0.0,-0.146
+ResNet scratch,spatial,Industrial,SeaLake,0.0,0.0,0.0
+ResNet scratch,spatial,Pasture,PermanentCrop,2.085,2.844,0.758
+ResNet scratch,spatial,Pasture,Residential,0.0,0.0,0.0
+ResNet scratch,spatial,Pasture,River,0.852,0.314,-0.538
+ResNet scratch,spatial,Pasture,SeaLake,0.893,0.0,-0.893
+ResNet scratch,spatial,PermanentCrop,Residential,1.081,1.794,0.713
+ResNet scratch,spatial,PermanentCrop,River,1.442,0.125,-1.317
+ResNet scratch,spatial,PermanentCrop,SeaLake,0.0,0.0,0.0
+ResNet scratch,spatial,Residential,River,0.0,0.024,0.024
+ResNet scratch,spatial,Residential,SeaLake,0.0,0.0,0.0
+ResNet scratch,spatial,River,SeaLake,0.562,0.412,-0.15
+ResNet SSL4EO,random,AnnualCrop,Forest,0.0,0.0,0.0
+ResNet SSL4EO,random,AnnualCrop,HerbaceousVegetation,0.017,0.051,0.034
+ResNet SSL4EO,random,AnnualCrop,Highway,0.11,0.183,0.073
+ResNet SSL4EO,random,AnnualCrop,Industrial,0.073,0.073,0.0
+ResNet SSL4EO,random,AnnualCrop,Pasture,0.242,0.222,-0.02
+ResNet SSL4EO,random,AnnualCrop,PermanentCrop,0.829,0.459,-0.37
+ResNet SSL4EO,random,AnnualCrop,Residential,0.0,0.0,0.0
+ResNet SSL4EO,random,AnnualCrop,River,0.178,0.036,-0.142
+ResNet SSL4EO,random,AnnualCrop,SeaLake,0.083,0.0,-0.083
+ResNet SSL4EO,random,Forest,HerbaceousVegetation,0.0,0.152,0.152
+ResNet SSL4EO,random,Forest,Highway,0.0,0.0,0.0
+ResNet SSL4EO,random,Forest,Industrial,0.0,0.0,0.0
+ResNet SSL4EO,random,Forest,Pasture,0.199,0.299,0.1
+ResNet SSL4EO,random,Forest,PermanentCrop,0.0,0.035,0.035
+ResNet SSL4EO,random,Forest,Residential,0.0,0.0,0.0
+ResNet SSL4EO,random,Forest,River,0.0,0.0,0.0
+ResNet SSL4EO,random,Forest,SeaLake,0.0,0.0,0.0
+ResNet SSL4EO,random,HerbaceousVegetation,Highway,0.131,0.094,-0.037
+ResNet SSL4EO,random,HerbaceousVegetation,Industrial,0.0,0.0,0.0
+ResNet SSL4EO,random,HerbaceousVegetation,Pasture,0.557,0.268,-0.289
+ResNet SSL4EO,random,HerbaceousVegetation,PermanentCrop,1.404,0.594,-0.81
+ResNet SSL4EO,random,HerbaceousVegetation,Residential,0.089,0.0,-0.089
+ResNet SSL4EO,random,HerbaceousVegetation,River,0.0,0.018,0.018
+ResNet SSL4EO,random,HerbaceousVegetation,SeaLake,0.034,0.0,-0.034
+ResNet SSL4EO,random,Highway,Industrial,0.261,0.481,0.221
+ResNet SSL4EO,random,Highway,Pasture,0.0,0.0,0.0
+ResNet SSL4EO,random,Highway,PermanentCrop,0.135,0.0,-0.135
+ResNet SSL4EO,random,Highway,Residential,0.095,0.21,0.114
+ResNet SSL4EO,random,Highway,River,0.8,0.273,-0.527
+ResNet SSL4EO,random,Highway,SeaLake,0.0,0.0,0.0
+ResNet SSL4EO,random,Industrial,Pasture,0.0,0.0,0.0
+ResNet SSL4EO,random,Industrial,PermanentCrop,0.115,0.077,-0.038
+ResNet SSL4EO,random,Industrial,Residential,0.682,0.682,0.0
+ResNet SSL4EO,random,Industrial,River,0.194,0.097,-0.097
+ResNet SSL4EO,random,Industrial,SeaLake,0.0,0.0,0.0
+ResNet SSL4EO,random,Pasture,PermanentCrop,0.064,0.086,0.021
+ResNet SSL4EO,random,Pasture,Residential,0.0,0.0,0.0
+ResNet SSL4EO,random,Pasture,River,0.022,0.022,0.0
+ResNet SSL4EO,random,Pasture,SeaLake,0.02,0.0,-0.02
+ResNet SSL4EO,random,PermanentCrop,Residential,0.0,0.0,0.0
+ResNet SSL4EO,random,PermanentCrop,River,0.037,0.0,-0.037
+ResNet SSL4EO,random,PermanentCrop,SeaLake,0.0,0.0,0.0
+ResNet SSL4EO,random,Residential,River,0.0,0.0,0.0
+ResNet SSL4EO,random,Residential,SeaLake,0.0,0.0,0.0
+ResNet SSL4EO,random,River,SeaLake,0.123,0.193,0.07
+ResNet SSL4EO,spatial,AnnualCrop,Forest,0.0,0.106,0.106
+ResNet SSL4EO,spatial,AnnualCrop,HerbaceousVegetation,0.147,0.698,0.551
+ResNet SSL4EO,spatial,AnnualCrop,Highway,0.328,0.449,0.121
+ResNet SSL4EO,spatial,AnnualCrop,Industrial,0.0,0.0,0.0
+ResNet SSL4EO,spatial,AnnualCrop,Pasture,0.729,0.643,-0.086
+ResNet SSL4EO,spatial,AnnualCrop,PermanentCrop,3.253,1.813,-1.44
+ResNet SSL4EO,spatial,AnnualCrop,Residential,0.0,0.0,0.0
+ResNet SSL4EO,spatial,AnnualCrop,River,1.584,0.418,-1.166
+ResNet SSL4EO,spatial,AnnualCrop,SeaLake,0.875,0.0,-0.875
+ResNet SSL4EO,spatial,Forest,HerbaceousVegetation,0.644,1.521,0.877
+ResNet SSL4EO,spatial,Forest,Highway,0.0,0.056,0.056
+ResNet SSL4EO,spatial,Forest,Industrial,0.0,0.0,0.0
+ResNet SSL4EO,spatial,Forest,Pasture,0.218,0.738,0.52
+ResNet SSL4EO,spatial,Forest,PermanentCrop,0.0,0.029,0.029
+ResNet SSL4EO,spatial,Forest,Residential,0.0,0.0,0.0
+ResNet SSL4EO,spatial,Forest,River,0.071,0.114,0.043
+ResNet SSL4EO,spatial,Forest,SeaLake,0.143,0.0,-0.143
+ResNet SSL4EO,spatial,HerbaceousVegetation,Highway,0.138,0.173,0.035
+ResNet SSL4EO,spatial,HerbaceousVegetation,Industrial,0.103,0.103,0.0
+ResNet SSL4EO,spatial,HerbaceousVegetation,Pasture,2.213,2.17,-0.043
+ResNet SSL4EO,spatial,HerbaceousVegetation,PermanentCrop,7.124,8.068,0.944
+ResNet SSL4EO,spatial,HerbaceousVegetation,Residential,0.877,0.03,-0.847
+ResNet SSL4EO,spatial,HerbaceousVegetation,River,0.523,0.087,-0.436
+ResNet SSL4EO,spatial,HerbaceousVegetation,SeaLake,0.232,0.026,-0.206
+ResNet SSL4EO,spatial,Highway,Industrial,0.664,0.346,-0.317
+ResNet SSL4EO,spatial,Highway,Pasture,0.0,0.0,0.0
+ResNet SSL4EO,spatial,Highway,PermanentCrop,0.0,0.031,0.031
+ResNet SSL4EO,spatial,Highway,Residential,0.094,0.094,0.0
+ResNet SSL4EO,spatial,Highway,River,0.507,0.328,-0.179
+ResNet SSL4EO,spatial,Highway,SeaLake,0.0,0.0,0.0
+ResNet SSL4EO,spatial,Industrial,Pasture,0.0,0.0,0.0
+ResNet SSL4EO,spatial,Industrial,PermanentCrop,0.455,0.182,-0.273
+ResNet SSL4EO,spatial,Industrial,Residential,2.535,1.209,-1.326
+ResNet SSL4EO,spatial,Industrial,River,0.0,0.0,0.0
+ResNet SSL4EO,spatial,Industrial,SeaLake,0.0,0.0,0.0
+ResNet SSL4EO,spatial,Pasture,PermanentCrop,0.047,0.9,0.853
+ResNet SSL4EO,spatial,Pasture,Residential,0.0,0.0,0.0
+ResNet SSL4EO,spatial,Pasture,River,0.224,0.224,0.0
+ResNet SSL4EO,spatial,Pasture,SeaLake,0.118,0.0,-0.118
+ResNet SSL4EO,spatial,PermanentCrop,Residential,1.229,0.811,-0.418
+ResNet SSL4EO,spatial,PermanentCrop,River,0.0,0.0,0.0
+ResNet SSL4EO,spatial,PermanentCrop,SeaLake,0.0,0.0,0.0
+ResNet SSL4EO,spatial,Residential,River,0.0,0.024,0.024
+ResNet SSL4EO,spatial,Residential,SeaLake,0.0,0.0,0.0
+ResNet SSL4EO,spatial,River,SeaLake,0.356,0.319,-0.037

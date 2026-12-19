@@ -102,10 +102,10 @@ def summarize(reps: pd.DataFrame, point: pd.Series, baseline: str = 'RGB', alpha
             if b != baseline:
                 add(f'gain_vs_{baseline}', s, b, point[(s, b)] - point[(s, baseline)],
                     reps[(s, b)] - reps[(s, baseline)])
-    if {'random', 'spatial'} <= set(schemes):
+    for other in [s for s in schemes if s != 'random' and 'random' in schemes]:
         for b in band_names:
             if b != baseline:
                 g = lambda d, s: d[(s, b)] - d[(s, baseline)]
-                add(f'gain_spatial_minus_random', 'spatial-random', b,
-                    g(point, 'spatial') - g(point, 'random'), g(reps, 'spatial') - g(reps, 'random'))
+                add(f'gain_{other}_minus_random', f'{other}-random', b,
+                    g(point, other) - g(point, 'random'), g(reps, other) - g(reps, 'random'))
     return pd.DataFrame(rows)

@@ -40,17 +40,25 @@ def augment(x: torch.Tensor) -> torch.Tensor:
     return torch.where(k[:, None, None, None], x.rot90(1, dims=(2, 3)), x)
 
 
+def resize(x: torch.Tensor, size: int) -> torch.Tensor:
+    if size == x.shape[-1]:
+        return x
+    return F.interpolate(x, size=size, mode='bilinear', align_corners=False)
+
+
 @torch.no_grad()
-def predict(model, x: torch.Tensor, bs: int = 1024) -> torch.Tensor:
+def predict(model, x: torch.Tensor, bs: int = 1024, size: int = 64) -> torch.Tensor:
     model.eval()
     out = []
     for i in range(0, len(x), bs):
         with torch.autocast('cuda', dtype=torch.bfloat16):
-            out.append(model(x[i:i + bs].contiguous(memory_format=torch.channels_last)).float())
+            out.append(model(resize(x[i:i + bs], size).contiguous(memory_format=torch.channels_last)).float())
     return torch.cat(out)
 
 
-def run(scheme: str, bands: str, seed: int, args, meta: pd.DataFrame) -> dict:
+def run(scheme: str, bands: str, seed: int, args, meta: pd.DataFrame, band_names=None, build_model=None) -> dict:
+    """`band_names` overrides the band order; `build_model(band_names)` replaces the random-init ResNet-18.
+    Optional args: size (input resolution, default 64), norm ('zscore' or 'ssl4eo': mean +- 2 std to [0, 1])."""
     tag = f'{scheme}_{bands}_seed{seed}'
     out_json = ed.RESULTS / 'resnet' / args.model_name / f'{tag}.json'
     if out_json.exists():
@@ -62,7 +70,9 @@ def run(scheme: str, bands: str, seed: int, args, meta: pd.DataFrame) -> dict:
     np.random.seed(seed)
     torch.backends.cudnn.benchmark = True
 
-    band_names = ed.BAND_SETS[bands]
+    band_names = tuple(band_names or ed.BAND_SETS[bands])
+    size = getattr(args, 'size', 64)
+    norm = getattr(args, 'norm', 'zscore')
     imgs = ed.load_images(band_names)  # (N, C, 64, 64) uint16, metadata order
     y_all = meta['label'].to_numpy()
     idx = {s: np.flatnonzero(meta[f'split_{scheme}'].to_numpy() == s) for s in ('train', 'val', 'test')}
@@ -72,9 +82,12 @@ def run(scheme: str, bands: str, seed: int, args, meta: pd.DataFrame) -> dict:
     mean = tr.mean(axis=(0, 2, 3), keepdims=True)
     std = tr.std(axis=(0, 2, 3), keepdims=True)
     del tr
+    lo, scale = (mean, std) if norm == 'zscore' else (mean - 2 * std, 4 * std)
 
     def to_gpu(s):
-        x = (imgs[idx[s]].astype(np.float32) - mean) / std
+        x = (imgs[idx[s]].astype(np.float32) - lo) / scale
+        if norm == 'ssl4eo':
+            x = np.clip(x, 0, 1)
         return torch.from_numpy(x).to(DEV, dtype=torch.bfloat16), torch.from_numpy(y_all[idx[s]]).to(DEV)
 
     x_tr, y_tr = to_gpu('train')
@@ -82,7 +95,10 @@ def run(scheme: str, bands: str, seed: int, args, meta: pd.DataFrame) -> dict:
     x_te, y_te = to_gpu('test')
     del imgs
 
-    model = timm.create_model('resnet18', pretrained=False, in_chans=len(band_names), num_classes=len(ed.CLASSES))
+    if build_model is None:
+        model = timm.create_model('resnet18', pretrained=False, in_chans=len(band_names), num_classes=len(ed.CLASSES))
+    else:
+        model = build_model(band_names)
     model = model.to(DEV, memory_format=torch.channels_last)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.wd)
     steps_per_epoch = int(np.ceil(len(x_tr) / args.batch_size))
@@ -100,7 +116,7 @@ def run(scheme: str, bands: str, seed: int, args, meta: pd.DataFrame) -> dict:
         loss_sum = 0.0
         for i in range(0, len(x_tr), args.batch_size):
             b = perm[i:i + args.batch_size]
-            xb = augment(x_tr[b]).contiguous(memory_format=torch.channels_last)
+            xb = resize(augment(x_tr[b]), size).contiguous(memory_format=torch.channels_last)
             with torch.autocast('cuda', dtype=torch.bfloat16):
                 loss = F.cross_entropy(model(xb), y_tr[b])
             opt.zero_grad(set_to_none=True)
@@ -108,7 +124,7 @@ def run(scheme: str, bands: str, seed: int, args, meta: pd.DataFrame) -> dict:
             opt.step()
             sched.step()
             loss_sum += loss.item() * len(b)
-        logits = predict(model, x_va)
+        logits = predict(model, x_va, size=size)
         val_loss = F.cross_entropy(logits, y_va).item()
         pred = logits.argmax(1).cpu().numpy()
         yv = y_va.cpu().numpy()
@@ -128,14 +144,15 @@ def run(scheme: str, bands: str, seed: int, args, meta: pd.DataFrame) -> dict:
     model.load_state_dict(best_state)
     CKPT_DIR.mkdir(parents=True, exist_ok=True)
     torch.save({'state_dict': best_state, 'mean': torch.from_numpy(mean.ravel()),
-                'std': torch.from_numpy(std.ravel()), 'bands': list(band_names)},
+                'std': torch.from_numpy(std.ravel()), 'bands': list(band_names), 'norm': norm, 'size': size},
                CKPT_DIR / f'{args.model_name}_{tag}.pt')
+    config_keys = ('epochs', 'lr', 'wd', 'batch_size', 'warmup_epochs', 'size', 'norm', 'init')
     record = {'model': args.model_name, 'scheme': scheme, 'bands': bands, 'seed': seed,
               'best_epoch': best_epoch, 'train_minutes': (time.time() - t_start) / 60,
-              'config': {k: getattr(args, k) for k in ('epochs', 'lr', 'wd', 'batch_size', 'warmup_epochs')},
-              'metrics': {}}
+              'config': {k: getattr(args, k) for k in config_keys if hasattr(args, k)},
+              'band_order': list(band_names), 'metrics': {}}
     for split, (x, yy) in {'val': (x_va, y_va), 'test': (x_te, y_te)}.items():
-        proba = torch.softmax(predict(model, x), 1).cpu().numpy()
+        proba = torch.softmax(predict(model, x, size=size), 1).cpu().numpy()
         yt = yy.cpu().numpy()
         ev.save_predictions(ev.prediction_path(args.model_name, scheme, bands, seed, split),
                             meta['filename'].to_numpy()[idx[split]], yt, proba)

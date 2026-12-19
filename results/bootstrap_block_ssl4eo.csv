@@ -1,0 +1,12 @@
+model,quantity,scheme,bands,estimate,ci_low,ci_high,p_le_0
+ssl4eo,macro_f1,random,RGB,98.69,98.4,98.94,0.0
+ssl4eo,macro_f1,random,All13,99.07,98.83,99.29,0.0
+ssl4eo,macro_f1,spatial,RGB,93.29,91.26,94.3,0.0
+ssl4eo,macro_f1,spatial,All13,93.99,91.26,95.23,0.0
+ssl4eo,macro_f1,block,RGB,96.73,95.98,97.25,0.0
+ssl4eo,macro_f1,block,All13,97.52,96.74,98.07,0.0
+ssl4eo,gain_vs_RGB,random,All13,0.38,0.13,0.63,0.002
+ssl4eo,gain_vs_RGB,spatial,All13,0.69,-0.63,1.73,0.1455
+ssl4eo,gain_vs_RGB,block,All13,0.79,0.09,1.48,0.014
+ssl4eo,gain_spatial_minus_random,spatial-random,All13,0.31,-1.04,1.35,0.3335
+ssl4eo,gain_block_minus_random,block-random,All13,0.41,-0.32,1.12,0.1425

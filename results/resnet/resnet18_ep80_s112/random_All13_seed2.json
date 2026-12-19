@@ -1,0 +1,63 @@
+{
+ "model": "resnet18_ep80_s112",
+ "scheme": "random",
+ "bands": "All13",
+ "seed": 2,
+ "best_epoch": 74,
+ "train_minutes": 6.943280371030172,
+ "config": {
+  "epochs": 80,
+  "lr": 0.01,
+  "wd": 0.05,
+  "batch_size": 256,
+  "warmup_epochs": 2,
+  "size": 112
+ },
+ "band_order": [
+  "B01",
+  "B02",
+  "B03",
+  "B04",
+  "B05",
+  "B06",
+  "B07",
+  "B08",
+  "B09",
+  "B10",
+  "B11",
+  "B12",
+  "B8A"
+ ],
+ "metrics": {
+  "val": {
+   "macro_f1": 0.9865953009308417,
+   "accuracy": 0.9872222222222222,
+   "balanced_accuracy": 0.9863770873650773,
+   "f1_AnnualCrop": 0.9805825242718447,
+   "f1_Forest": 0.9991742361684558,
+   "f1_HerbaceousVegetation": 0.9896743447180302,
+   "f1_Highway": 0.9818548387096774,
+   "f1_Industrial": 0.9891411648568608,
+   "f1_Pasture": 0.976857490864799,
+   "f1_PermanentCrop": 0.9737670514165793,
+   "f1_Residential": 0.9931389365351629,
+   "f1_River": 0.9853085210577864,
+   "f1_SeaLake": 0.9964539007092199
+  },
+  "test": {
+   "macro_f1": 0.9815476801998042,
+   "accuracy": 0.9822222222222222,
+   "balanced_accuracy": 0.981030793775737,
+   "f1_AnnualCrop": 0.9792874896437448,
+   "f1_Forest": 0.9950819672131147,
+   "f1_HerbaceousVegetation": 0.9765421372719374,
+   "f1_Highway": 0.9749247743229689,
+   "f1_Industrial": 0.9766497461928934,
+   "f1_Pasture": 0.9720101781170484,
+   "f1_PermanentCrop": 0.9746001881467544,
+   "f1_Residential": 0.982174688057041,
+   "f1_River": 0.9866666666666667,
+   "f1_SeaLake": 0.9975389663658737
+  }
+ }
+}

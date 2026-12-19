@@ -1,0 +1,13 @@
+class,train,val,test,overall
+AnnualCrop,10.63,12.02,11.57,11.11
+Forest,11.15,10.49,11.63,11.11
+HerbaceousVegetation,10.47,12.04,12.04,11.11
+Highway,9.28,9.47,8.99,9.26
+Industrial,8.87,9.85,9.78,9.26
+Pasture,7.59,7.61,6.69,7.41
+PermanentCrop,9.73,8.49,8.68,9.26
+Residential,11.36,11.32,10.18,11.11
+River,9.19,8.53,10.18,9.26
+SeaLake,11.73,10.18,10.25,11.11
+n_images,15948.0,5522.0,5530.0,27000.0
+n_cells,240.0,102.0,84.0,426.0
